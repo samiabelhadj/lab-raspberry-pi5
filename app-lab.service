@@ -1,0 +1,12 @@
+[Unit]
+Description=Application Flask du lab
+After=network.target
+
+[Service]
+User=deploy
+WorkingDirectory=/srv/app-lab
+ExecStart=/srv/app-lab/venv/bin/gunicorn --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
